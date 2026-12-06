@@ -1,7 +1,7 @@
 Summary: Allows restricted root access for specified users
 Name: sudo
 Version: 1.9.5p2
-Release: 10%{?dist}.1
+Release: 10.1%{?dist}.1
 License: ISC
 URL: https://www.sudo.ws
 
@@ -48,6 +48,14 @@ Patch18: linker.patch
 
 Patch19: sudo-1.9.15-CVE-2023-42465.patch
 Patch20: sudo-1.9.17-CVE-2025-32462.patch
+# CVE-2026-96512 - adapted from github.com: https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5fae9e473c81a2fd.patch
+Patch21: sudo-1.9.5p2-CVE-2026-96512-part1.patch
+# CVE-2026-96512 - verbatim from github.com: https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c.patch
+Patch22: sudo-1.9.5p2-CVE-2026-96512-part2.patch
+# CVE-2026-35535
+Patch23: sudo-1.9.17-CVE-2026-35535-1.patch
+# CVE-2026-35535
+Patch24: sudo-1.9.17-CVE-2026-35535-2.patch
 
 %description
 Sudo (superuser do) allows a system administrator to give certain
@@ -102,6 +110,10 @@ BuildRequires:  python3-devel
 %patch -P 18 -p1 -b .linker
 %patch -P 19 -p1 -b .rowhammer
 %patch -P 20 -p1 -b .cve-host
+%patch21 -p1 -b .CVE-2026-96512
+%patch22 -p1 -b .CVE-2026-96512
+%patch23 -p1 -b .CVE-2026-35535
+%patch24 -p1 -b .CVE-2026-35535
 
 
 %build
@@ -277,6 +289,12 @@ EOF
 %attr(0644,root,root) %{_libexecdir}/sudo/python_plugin.so
 
 %changelog
+* Tue Nov 24 2026 pmp <packager@ciq.com> - 1.9.5p2-10.1.1
+- Fix CVE-2026-96512
+- Fix CVE-2026-96512
+- Fix CVE-2026-35535
+- Fix CVE-2026-35535
+
 * Wed Jun 25 2025 Radovan Sroka <rsroka@redhat.com> - 1.9.5p2-10.1
 RHEL 9.6.0.Z ERRATUM
 - CVE-2025-32462 sudo: LPE via host option
