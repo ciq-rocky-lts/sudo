@@ -1,7 +1,7 @@
 Summary: Allows restricted root access for specified users
 Name: sudo
 Version: 1.9.5p2
-Release: 1%{?dist}.1
+Release: 1.1%{?dist}.1
 License: ISC
 Group: Applications/System
 URL: https://www.sudo.ws/
@@ -53,6 +53,10 @@ Patch18: linker.patch
 
 Patch19: sudo-1.9.15-CVE-2023-42465.patch
 Patch20: sudo-1.9.17-CVE-2025-32462.patch
+# CVE-2026-35535 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/sudo/-/raw/r8/SOURCES/sudo-1.9.17-CVE-2026-35535-1.patch
+Patch21: sudo-1.9.5-CVE-2026-35535_p1.patch
+# CVE-2026-35535 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/sudo/-/raw/r8/SOURCES/sudo-1.9.17-CVE-2026-35535-2.patch
+Patch22: sudo-1.9.5-CVE-2026-35535_p2.patch
 
 %description
 Sudo (superuser do) allows a system administrator to give certain
@@ -98,6 +102,8 @@ plugins that use %{name}.
 %patch -P 18 -p1 -b .linker
 %patch -P 19 -p1 -b .rowhammer
 %patch -P 20 -p1 -b .cve-host
+%patch21 -p1 -b .CVE-2026-35535
+%patch22 -p1 -b .CVE-2026-35535
 
 %build
 # Remove bundled copy of zlib
@@ -273,6 +279,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/sudo_plugin.8*
 
 %changelog
+* Wed Dec 02 2026 pmp <packager@ciq.com> - 1.9.5p2-1.1.1
+- Fix CVE-2026-35535
+
 * Wed Jun 25 2025 Radovan Sroka <rsroka@redhat.com> - 1.9.5p2-10.1
 RHEL 8.10.0.Z ERRATUM
 - CVE-2025-32462 sudo: LPE via host option
