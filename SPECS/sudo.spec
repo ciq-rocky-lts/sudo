@@ -1,7 +1,7 @@
 Summary: Allows restricted root access for specified users
 Name: sudo
 Version: 1.8.23
-Release: 11.1%{?dist}
+Release: 11.2%{?dist}
 License: ISC
 Group: Applications/System
 URL: http://www.courtesan.com/sudo/
@@ -89,6 +89,16 @@ Patch26: sudo-1.9.12-CVE-2023-22809.patch
 Patch30: sudo-CVE-2025-32462.patch
 # CVE-2021-23239 — upstream backport
 Patch31: sudo-1.8.23-CVE-2021-23239.patch
+# CVE-2026-35535 - adapted from github.com: https://github.com/sudo-project/sudo/commit/3e474c2f201484be83d994ae10a4e20e8c81bb69.patch (relative to the source it omits 21 changed lines)
+Patch32: sudo-1.8.23-CVE-2026-35535.patch
+# CVE-2021-23240 - adapted from github.com: https://github.com/sudo-project/sudo/commit/7cd36222e765d8fc561e5a52a59a1c3a4feb38bb.patch (relative to the source it omits 30 changed lines)
+Patch33: sudo-1.8.23-CVE-2021-23240.patch
+# CVE-2026-96512 - adapted from github.com: https://github.com/sudo-project/sudo/commit/7cd36222e765d8fc561e5a52a59a1c3a4feb38bb.patch (relative to the source it omits 126 changed lines)
+Patch34: sudo-1.8.23-CVE-2026-96512.patch
+# CVE-2023-42465 — upstream backport
+Patch35: sudo-1.8.23-CVE-2023-42465-part1.patch
+# CVE-2023-42465 — upstream backport
+Patch36: sudo-1.8.23-CVE-2023-42465-part2.patch
 
 %description
 Sudo (superuser do) allows a system administrator to give certain
@@ -149,6 +159,11 @@ plugins that use %{name}.
 
 %patch30 -p1 -b .CVE-2025-32462
 %patch31 -p1 -b .CVE-2021-23239
+%patch32 -p1 -b .CVE-2026-35535
+%patch33 -p1 -b .CVE-2021-23240
+%patch34 -p1 -b .CVE-2026-96512
+%patch35 -p1 -b .CVE-2023-42465
+%patch36 -p1 -b .CVE-2023-42465
 
 %build
 autoreconf -I m4 -fv --install
@@ -285,6 +300,13 @@ rm -rf %{buildroot}
 %{_mandir}/man8/sudo_plugin.8*
 
 %changelog
+* Tue Nov 24 2026 pmp <packager@ciq.com> - 1.8.23-11.2
+- Fix CVE-2026-35535
+- Fix CVE-2021-23240
+- Fix CVE-2026-96512
+- Fix CVE-2023-42465
+- Fix CVE-2023-42465
+
 * Sun Aug 16 2026 Jason Rodriguez <jrodriguez@ciq.com> - 1.8.23-11.1
 - Fix CVE-2021-23239
 
